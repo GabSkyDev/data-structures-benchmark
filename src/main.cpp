@@ -1,8 +1,5 @@
-// =====================================================================
 //  main.cpp — Ponto de entrada
 //  Coordena: benchmark de ordenação + benchmark de busca + exportação
-// =====================================================================
-
 #include "runner.hpp"
 #include "busca.hpp"
 #include "geracao.hpp"
@@ -15,10 +12,10 @@
 
 int main() {
 
-    // ── Parte 2/3/4: Benchmark de ordenação ──────────────────────────
+    // ── Parte 2/3/4: Benchmark de ordenação
     std::vector<Linha> resultados = executarBenchmark();
 
-    // ── Parte 2/3: Benchmark de busca ────────────────────────────────
+    // ── Parte 2/3: Benchmark de busca
     {
         const size_t N_BUSCA = 100'000;
         std::vector<int> base     = gerarVetor(N_BUSCA, Cenario::ALEATORIO);
@@ -37,10 +34,10 @@ int main() {
         imprimirBusca(alvo, rSeq, rBin, rBinInst);
     }
 
-    // ── Parte 4: Exportar CSV para gráficos ──────────────────────────
+    // ── Parte 4: Exportar CSV para gráficos
     salvarCSV(resultados, "resultados_benchmark.csv");
 
-    // ── Encerramento ──────────────────────────────────────────────────
+    // ── Encerramento
     std::cout << "\n╔══════════════════════════════════════════════════════════╗\n";
     std::cout << "║  Benchmark concluído.                                    ║\n";
     std::cout << "║  Arquivo gerado: resultados_benchmark.csv                ║\n";

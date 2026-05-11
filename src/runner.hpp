@@ -1,9 +1,7 @@
 #pragma once
-// =====================================================================
 //  runner.hpp — Orquestrador do benchmark
 //  Responsável por: executar 30 repetições por configuração,
 //  coletar métricas, calcular estatísticas e devolver os resultados
-// =====================================================================
 
 #include "metricas.hpp"
 #include "ordenacao.hpp"

@@ -1,6 +1,4 @@
-// =====================================================================
 //  relatorio.cpp — Saída no terminal e exportação CSV
-// =====================================================================
 
 #include "relatorio.hpp"
 #include "config.hpp"
@@ -10,9 +8,7 @@
 #include <iomanip>
 #include <sstream>
 
-// ─────────────────────────────────────────────────────────────────────
 //  Utilitários de formatação
-// ─────────────────────────────────────────────────────────────────────
 std::string fmtN(size_t n) {
     std::string s = std::to_string(n);
     int p = (int)s.size() - 3;
@@ -31,9 +27,7 @@ std::string fmtMs(long long ns) {
     return o.str();
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  Terminal
-// ─────────────────────────────────────────────────────────────────────
 void imprimirCabecalho() {
     std::cout << "\n";
     std::cout << "╔══════════════════════════════════════════════════════════════╗\n";
@@ -67,9 +61,7 @@ void imprimirBusca(int alvo,
               << " | acessos: " << binInstr.acessos << "\n\n";
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  CSV — Parte 4: dados para gráficos e análise estatística
-// ─────────────────────────────────────────────────────────────────────
 void salvarCSV(const std::vector<Linha>& linhas, const std::string& arquivo) {
     std::ofstream f(arquivo);
 

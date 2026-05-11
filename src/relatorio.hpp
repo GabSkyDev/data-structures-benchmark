@@ -1,8 +1,6 @@
 #pragma once
-// =====================================================================
 //  relatorio.hpp — Saída formatada no terminal e exportação CSV
 //  Suporta: Parte 4 (tabelas estatísticas) e Parte 6 (dados do relatório)
-// =====================================================================
 
 #include "metricas.hpp"
 #include "busca.hpp"

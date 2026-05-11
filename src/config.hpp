@@ -1,7 +1,5 @@
 #pragma once
-// =====================================================================
 //  config.hpp — Configurações globais do benchmark
-// =====================================================================
 
 #include <vector>
 #include <cstddef>
@@ -16,6 +14,6 @@ static const int REPETICOES = 30;
 static const long long LIMITE_NS_LENTO = 60LL * 1'000'000'000LL;
 
 // Tamanhos obrigatórios dos vetores (Parte 1)
-inline const std::vector<size_t> TAMANHOS = {
+static const std::vector<size_t> TAMANHOS = {
     1'000, 5'000, 10'000
 };

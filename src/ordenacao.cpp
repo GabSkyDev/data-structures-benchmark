@@ -1,8 +1,6 @@
-// =====================================================================
 //  ordenacao.cpp — Parte 2: Algoritmos de ordenação
 //                  Parte 3: Instrumentação (comparações, trocas,
 //                           acessos, profundidade de recursão, memória)
-// =====================================================================
 
 #include "ordenacao.hpp"
 #include "config.hpp"
@@ -10,9 +8,7 @@
 #include <algorithm>
 #include <random>
 
-// ─────────────────────────────────────────────────────────────────────
 //  BUBBLE SORT  — O(n²)
-// ─────────────────────────────────────────────────────────────────────
 void bubbleSort(std::vector<int>& v, Metricas& m) {
     size_t n = v.size();
     for (size_t i = 0; i < n - 1; ++i) {
@@ -28,9 +24,7 @@ void bubbleSort(std::vector<int>& v, Metricas& m) {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  INSERTION SORT  — O(n²) / O(n) melhor caso
-// ─────────────────────────────────────────────────────────────────────
 void insertionSort(std::vector<int>& v, Metricas& m) {
     size_t n = v.size();
     for (size_t i = 1; i < n; ++i) {
@@ -48,9 +42,7 @@ void insertionSort(std::vector<int>& v, Metricas& m) {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  SELECTION SORT  — O(n²)
-// ─────────────────────────────────────────────────────────────────────
 void selectionSort(std::vector<int>& v, Metricas& m) {
     size_t n = v.size();
     for (size_t i = 0; i < n - 1; ++i) {
@@ -68,9 +60,7 @@ void selectionSort(std::vector<int>& v, Metricas& m) {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  MERGE SORT  — O(n log n) — memória auxiliar O(n)
-// ─────────────────────────────────────────────────────────────────────
 static void mergePasso(std::vector<int>& v, int l, int mid, int r, Metricas& m) {
     std::vector<int> esq(v.begin() + l, v.begin() + mid + 1);
     std::vector<int> dir(v.begin() + mid + 1, v.begin() + r + 1);
@@ -104,9 +94,7 @@ void mergeSort(std::vector<int>& v, Metricas& m) {
         mergeSortRec(v, 0, (int)v.size() - 1, m, 1);
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  QUICK SORT  — O(n log n) médio / O(n²) pior caso (pivô = último)
-// ─────────────────────────────────────────────────────────────────────
 static int particionar(std::vector<int>& v, int low, int high, Metricas& m) {
     int pivot = v[high];
     ++m.acessos;
@@ -140,9 +128,7 @@ void quickSort(std::vector<int>& v, Metricas& m) {
         quickSortRec(v, 0, (int)v.size() - 1, m, 1);
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  QUICK SORT RANDOMIZADO  — reduz probabilidade do pior caso
-// ─────────────────────────────────────────────────────────────────────
 static std::mt19937 rngQR(SEED);
 
 static int particionarRand(std::vector<int>& v, int low, int high, Metricas& m) {
@@ -168,9 +154,7 @@ void quickSortRand(std::vector<int>& v, Metricas& m) {
         quickSortRandRec(v, 0, (int)v.size() - 1, m, 1);
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  HEAP SORT  — O(n log n) — não estável
-// ─────────────────────────────────────────────────────────────────────
 static void heapify(std::vector<int>& v, int n, int i, Metricas& m) {
     int maior = i, l = 2 * i + 1, r = 2 * i + 2;
     if (l < n) { m.acessos += 2; ++m.comparacoes; if (v[l] > v[maior]) maior = l; }
@@ -194,9 +178,7 @@ void heapSort(std::vector<int>& v, Metricas& m) {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  SHELL SORT  — O(n log²n) típico (sequência de Knuth implícita)
-// ─────────────────────────────────────────────────────────────────────
 void shellSort(std::vector<int>& v, Metricas& m) {
     size_t n = v.size();
     for (size_t gap = n / 2; gap > 0; gap /= 2) {
@@ -216,10 +198,8 @@ void shellSort(std::vector<int>& v, Metricas& m) {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  STD::SORT (introsort)  e  STD::STABLE_SORT (timsort)
 //  Sem instrumentação de contadores internos — apenas tempo
-// ─────────────────────────────────────────────────────────────────────
 void stdSort(std::vector<int>& v, Metricas&) {
     std::sort(v.begin(), v.end());
 }
@@ -228,9 +208,7 @@ void stdStableSort(std::vector<int>& v, Metricas&) {
     std::stable_sort(v.begin(), v.end());
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  Lista de algoritmos para o runner
-// ─────────────────────────────────────────────────────────────────────
 std::vector<AlgInfo> listarAlgoritmos() {
     return {
         { "BubbleSort",      bubbleSort,      true  },

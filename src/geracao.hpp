@@ -1,15 +1,11 @@
 #pragma once
-// =====================================================================
 //  geracao.hpp — Parte 1: Geração de vetores de dados
-// =====================================================================
 
 #include <vector>
 #include <string>
 #include <cstddef>
 
-// ─────────────────────────────────────────────────────────────────────
 //  Cenários obrigatórios (mínimo 6 — conforme enunciado)
-// ─────────────────────────────────────────────────────────────────────
 enum class Cenario {
     ALEATORIO,       // distribuição uniforme [0, 1.000.000]
     ORDENADO,        // crescente  0, 1, 2, ..., n-1

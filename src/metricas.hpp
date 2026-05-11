@@ -1,8 +1,6 @@
 #pragma once
-// =====================================================================
 //  metricas.hpp — Estruturas de instrumentação e análise estatística
 //  Cobre: Parte 3 (Instrumentação) e Parte 4 (Análise Estatística)
-// =====================================================================
 
 #include <vector>
 #include <cmath>
@@ -10,9 +8,7 @@
 #include <numeric>
 #include <string>
 
-// ─────────────────────────────────────────────────────────────────────
 //  PARTE 3 — Métricas coletadas por execução de algoritmo
-// ─────────────────────────────────────────────────────────────────────
 struct Metricas {
     long long comparacoes  = 0;   // número de comparações
     long long trocas       = 0;   // número de trocas / movimentações
@@ -22,9 +18,7 @@ struct Metricas {
     long long memoriaBytes = 0;   // memória auxiliar estimada (bytes)
 };
 
-// ─────────────────────────────────────────────────────────────────────
 //  PARTE 4 — Estatísticas calculadas sobre as 30 repetições
-// ─────────────────────────────────────────────────────────────────────
 struct Estatisticas {
     double media;
     double desvioPadrao;
@@ -61,9 +55,7 @@ inline Estatisticas calcularEstatisticas(std::vector<double>& vals) {
              mediana, cv, media - margem, media + margem };
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  Linha de resultado consolidada (usada pelo CSV e pelo relatório)
-// ─────────────────────────────────────────────────────────────────────
 struct Linha {
     std::string  algoritmo;
     std::string  cenario;

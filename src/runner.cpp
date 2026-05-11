@@ -1,8 +1,6 @@
-// =====================================================================
 //  runner.cpp — Orquestrador do benchmark
 //  Parte 3: 30 repetições por configuração (n × cenário × algoritmo)
 //  Parte 4: coleta e agrega estatísticas por configuração
-// =====================================================================
 
 #include "runner.hpp"
 #include "config.hpp"
@@ -12,9 +10,7 @@
 #include <iomanip>
 #include <chrono>
 
-// ─────────────────────────────────────────────────────────────────────
 //  Medir tempo de uma função em nanossegundos
-// ─────────────────────────────────────────────────────────────────────
 template<typename Func>
 static long long medirNs(Func&& f) {
     auto ini = std::chrono::high_resolution_clock::now();
@@ -23,9 +19,7 @@ static long long medirNs(Func&& f) {
     return std::chrono::duration_cast<std::chrono::nanoseconds>(fim - ini).count();
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  Decide se deve pular um algoritmo lento para este tamanho
-// ─────────────────────────────────────────────────────────────────────
 bool devePular(const AlgInfo& alg, size_t n, long long ultimoTempoNs) {
     if (!alg.lento) return false;
     if (ultimoTempoNs > LIMITE_NS_LENTO) return true;
@@ -33,9 +27,7 @@ bool devePular(const AlgInfo& alg, size_t n, long long ultimoTempoNs) {
     return false;
 }
 
-// ─────────────────────────────────────────────────────────────────────
 //  Loop principal do benchmark
-// ─────────────────────────────────────────────────────────────────────
 std::vector<Linha> executarBenchmark() {
     imprimirCabecalho();
 
